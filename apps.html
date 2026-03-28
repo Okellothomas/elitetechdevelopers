@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Apps – EliteTechDevelopers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--ink:#03030a;--gold:#f5c542;--gold-dark:#d4a017;--surface:#07070f;--muted:#171725;--text-soft:#6868a0}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--ink);color:#e0e0f0;overflow-x:hidden}
+    h1,h2,h3,h4,nav{font-family:'Syne',sans-serif}
+    nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(3,3,10,0.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(245,197,66,0.08)}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem}
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-0.02em;color:#fff}
+    .logo span{color:var(--gold)}
+    .nav-links a{color:var(--text-soft);text-decoration:none;margin-left:2rem;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+    .page-header{padding:8rem 2rem 3.5rem;max-width:1200px;margin:0 auto}
+    .section-label{font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}
+    .page-title{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:#fff;letter-spacing:-0.02em;margin-bottom:0.9rem}
+    .page-sub{color:var(--text-soft);font-size:0.95rem;line-height:1.75;max-width:500px}
+    .apps-grid{max-width:1200px;margin:0 auto;padding:0 2rem 6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.8rem}
+    .app-card{background:var(--surface);border:1px solid var(--muted);border-radius:16px;padding:2rem;transition:all 0.2s}
+    .app-card:hover{border-color:rgba(245,197,66,0.4);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,0.6)}
+    .app-top{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.4rem}
+    .app-icon{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;flex-shrink:0}
+    .app-meta h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
+    .app-meta .byline{font-size:0.73rem;color:var(--text-soft)}
+    .app-desc{font-size:0.84rem;color:var(--text-soft);line-height:1.72;margin-bottom:1.4rem}
+    .tag{display:inline-block;background:rgba(245,197,66,0.08);color:var(--gold);font-size:0.66rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:4px;margin-right:0.3rem;margin-bottom:0.3rem}
+    .tag.green{background:rgba(80,200,130,0.08);color:#50c882}
+    .tag.blue{background:rgba(100,180,255,0.08);color:#64b4ff}
+    .tag.purple{background:rgba(160,100,255,0.08);color:#a064ff}
+    footer{background:#000;border-top:1px solid var(--muted)}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:2.5rem 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem}
+    .footer-links a{color:var(--text-soft);text-decoration:none;margin-right:1.4rem;font-size:0.8rem;transition:color 0.2s}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-copy{font-size:0.76rem;color:var(--text-soft)}
+    @media(max-width:640px){.nav-links{display:none}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">Elite<span>Tech</span>Developers</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html" class="active">Apps</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="section-label">Our Portfolio</div>
+    <div class="page-title">All Applications</div>
+    <p class="page-sub">Three Android apps published by EliteTechDevelopers on Google Play — each built to elevate everyday life.</p>
+  </div>
+
+  <div class="apps-grid">
+
+    <div class="app-card">
+      <div class="app-top">
+        <div class="app-icon" style="background:rgba(245,197,66,0.09)">💼</div>
+        <div class="app-meta">
+          <h3>Work Online Jobs in 72 Hrs</h3>
+          <div class="byline">EliteTechDevelopers · Android</div>
+        </div>
+      </div>
+      <p class="app-desc">Discover legitimate online income opportunities in one place. Browse curated remote job listings, freelance gigs, and side income ideas. Clean, intuitive, and built to help you start earning within 72 hours.</p>
+      <div><span class="tag">Jobs</span><span class="tag">Remote Work</span><span class="tag">Freelance</span><span class="tag blue">Free</span></div>
+    </div>
+
+    <div class="app-card">
+      <div class="app-top">
+        <div class="app-icon" style="background:rgba(80,200,130,0.09)">💾</div>
+        <div class="app-meta">
+          <h3>Status Saver</h3>
+          <div class="byline" style="color:#50c882">5.0 ★ · EliteTechDevelopers · Android</div>
+        </div>
+      </div>
+      <p class="app-desc">Save your favourite WhatsApp statuses — photos and videos — with a single tap. Fast, clean, and completely privacy-respecting. Our top-rated app on Google Play with a perfect 5-star score.</p>
+      <div><span class="tag green">WhatsApp</span><span class="tag green">Utility</span><span class="tag green">Media</span><span class="tag blue">Free</span></div>
+    </div>
+
+    <div class="app-card">
+      <div class="app-top">
+        <div class="app-icon" style="background:rgba(160,100,255,0.09)">✝️</div>
+        <div class="app-meta">
+          <h3>Revelation and End Time</h3>
+          <div class="byline">EliteTechDevelopers · Android</div>
+        </div>
+      </div>
+      <p class="app-desc">Dive deep into Biblical prophecy, end-times scriptures, and spiritual insights. Beautifully crafted for believers seeking a deeper understanding of the book of Revelation and prophetic events.</p>
+      <div><span class="tag purple">Faith</span><span class="tag purple">Scripture</span><span class="tag purple">Prophecy</span><span class="tag blue">Free</span></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="logo">Elite<span style="color:var(--gold)">Tech</span>Developers</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-copy">© 2025 EliteTechDevelopers. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>

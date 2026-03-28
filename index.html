@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EliteTechDevelopers – Mobile Apps & Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #03030a;
+      --gold: #f5c542;
+      --gold-dark: #d4a017;
+      --surface: #07070f;
+      --muted: #171725;
+      --text-soft: #6868a0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: #e0e0f0; overflow-x: hidden; }
+    h1,h2,h3,h4,nav { font-family: 'Syne', sans-serif; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(3,3,10,0.94); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(245,197,66,0.08); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; }
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .logo span { color: var(--gold); }
+    .nav-links a { color: var(--text-soft); text-decoration: none; margin-left: 2rem; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+      /* pure black left → dissolves to very dark navy right */
+      background: linear-gradient(110deg, #000000 0%, #020210 40%, rgba(5,5,20,0.85) 100%);
+    }
+    .hero-glow {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 55%;
+      background: radial-gradient(ellipse at 80% 40%, rgba(245,197,66,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(245,197,66,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,197,66,0.02) 1px, transparent 1px);
+      background-size: 70px 70px;
+      /* fully opaque grid left, fades out right */
+      mask-image: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+    }
+    .hero-content {
+      position: relative; max-width: 1200px; margin: 0 auto;
+      padding: 4rem 2rem; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,197,66,0.07); border: 1px solid rgba(245,197,66,0.2);
+      color: var(--gold); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 0.38rem 1rem; border-radius: 999px; margin-bottom: 1.8rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800;
+      line-height: 1.06; letter-spacing: -0.03em; color: #fff; margin-bottom: 1.3rem;
+    }
+    .hero h1 .accent { color: var(--gold); }
+    .hero p { font-size: 0.98rem; color: var(--text-soft); max-width: 440px; margin-bottom: 2.2rem; line-height: 1.78; font-weight: 300; }
+    .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: var(--gold); color: #000; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; padding: 0.78rem 1.8rem; border-radius: 6px; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+    .btn-outline { display: inline-block; border: 1px solid rgba(245,197,66,0.28); color: var(--gold); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; padding: 0.78rem 1.8rem; border-radius: 6px; text-decoration: none; transition: all 0.2s; }
+    .btn-outline:hover { background: rgba(245,197,66,0.05); }
+
+    /* hero right: app cards */
+    .hero-apps { display: flex; flex-direction: column; gap: 0.9rem; }
+    .hero-app-item {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 12px; padding: 1rem 1.2rem; display: flex; align-items: center; gap: 0.9rem; transition: border-color 0.2s;
+    }
+    .hero-app-item:hover { border-color: rgba(245,197,66,0.28); }
+    .hero-app-emoji { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .hero-app-info h4 { font-size: 0.88rem; font-weight: 700; color: #e8e8f0; margin-bottom: 0.12rem; }
+    .hero-app-info p { font-size: 0.73rem; color: var(--text-soft); }
+
+    /* STATS */
+    .stats { background: #000; border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+    .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3rem 2rem; text-align: center; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.75rem; color: var(--text-soft); margin-top: 0.4rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* SECTIONS */
+    .section { max-width: 1200px; margin: 0 auto; padding: 5.5rem 2rem; }
+    .section-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .section-title { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.8rem; }
+    .section-sub { color: var(--text-soft); font-size: 0.93rem; line-height: 1.78; max-width: 500px; }
+
+    /* APPS SECTION */
+    .apps-section { background: #000; border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; margin-top: 2.8rem; }
+    .app-card {
+      background: var(--surface); border: 1px solid var(--muted); border-radius: 14px; padding: 1.8rem;
+      transition: all 0.2s;
+    }
+    .app-card:hover { border-color: rgba(245,197,66,0.35); transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    .app-card-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+    .app-icon-lg { width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex-shrink: 0; }
+    .app-card-meta h3 { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.18rem; }
+    .app-card-meta .byline { font-size: 0.72rem; color: var(--text-soft); }
+    .app-card p { font-size: 0.83rem; color: var(--text-soft); line-height: 1.72; margin-bottom: 1.1rem; }
+    .tag { display: inline-block; background: rgba(245,197,66,0.08); color: var(--gold); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 4px; margin-right: 0.3rem; margin-bottom: 0.3rem; }
+    .tag.green { background: rgba(80,200,130,0.08); color: #50c882; }
+    .tag.blue { background: rgba(100,180,255,0.08); color: #64b4ff; }
+    .tag.purple { background: rgba(160,100,255,0.08); color: #a064ff; }
+
+    /* FEATURES */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.3rem; margin-top: 2.8rem; }
+    .feature-card { background: var(--surface); border: 1px solid var(--muted); border-radius: 12px; padding: 1.6rem; transition: border-color 0.2s; }
+    .feature-card:hover { border-color: rgba(245,197,66,0.25); }
+    .feature-icon { width: 38px; height: 38px; background: rgba(245,197,66,0.07); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 0.9rem; }
+    .feature-card h3 { font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 0.45rem; }
+    .feature-card p { font-size: 0.82rem; color: var(--text-soft); line-height: 1.65; }
+
+    /* FOOTER */
+    footer { background: #000; border-top: 1px solid var(--muted); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .footer-links a { color: var(--text-soft); text-decoration: none; margin-right: 1.4rem; font-size: 0.8rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.76rem; color: var(--text-soft); }
+
+    @media(max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+      .stats-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">Elite<span>Tech</span>Developers</div>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">✦ Android Development Studio</div>
+        <h1>Building Apps That <span class="accent">Elevate</span> Your World</h1>
+        <p>EliteTechDevelopers crafts high-performance Android apps — from online job tools to WhatsApp utilities and spiritual content — designed for real people with real needs.</p>
+        <div class="hero-btns">
+          <a href="apps.html" class="btn-primary">Explore Our Apps</a>
+          <a href="contact.html" class="btn-outline">Contact Us</a>
+        </div>
+      </div>
+      <div class="hero-apps">
+        <div class="hero-app-item">
+          <div class="hero-app-emoji" style="background:rgba(245,197,66,0.08)">💼</div>
+          <div class="hero-app-info">
+            <h4>Work Online Jobs in 72 Hrs</h4>
+            <p>Discover real online income opportunities fast</p>
+          </div>
+        </div>
+        <div class="hero-app-item">
+          <div class="hero-app-emoji" style="background:rgba(80,200,130,0.08)">💾</div>
+          <div class="hero-app-info">
+            <h4>Status Saver</h4>
+            <p>Save favourite WhatsApp statuses · 5.0 ★</p>
+          </div>
+        </div>
+        <div class="hero-app-item">
+          <div class="hero-app-emoji" style="background:rgba(160,100,255,0.08)">✝️</div>
+          <div class="hero-app-info">
+            <h4>Revelation and End Time</h4>
+            <p>Scripture, prophecy & end-times insights</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stats-inner">
+      <div><div class="stat-num">3</div><div class="stat-label">Published Apps</div></div>
+      <div><div class="stat-num">10K+</div><div class="stat-label">Downloads</div></div>
+      <div><div class="stat-num">5.0★</div><div class="stat-label">Top Rating</div></div>
+    </div>
+  </div>
+
+  <div class="apps-section">
+    <div class="section">
+      <div class="section-label">Our Applications</div>
+      <div class="section-title">Three Apps. Real Impact.</div>
+      <p class="section-sub">Every app we publish solves a genuine everyday problem — earning income, saving memories, or deepening faith.</p>
+      <div class="apps-grid">
+        <div class="app-card">
+          <div class="app-card-top">
+            <div class="app-icon-lg" style="background:rgba(245,197,66,0.09)">💼</div>
+            <div class="app-card-meta">
+              <h3>Work Online Jobs in 72 Hrs</h3>
+              <div class="byline">EliteTechDevelopers</div>
+            </div>
+          </div>
+          <p>Discover legitimate online income opportunities. Browse remote jobs, freelance gigs, and side income ideas — all in one clean Android app. Start earning within 72 hours.</p>
+          <div><span class="tag">Jobs</span><span class="tag">Remote Work</span><span class="tag blue">Free</span></div>
+        </div>
+        <div class="app-card">
+          <div class="app-card-top">
+            <div class="app-icon-lg" style="background:rgba(80,200,130,0.09)">💾</div>
+            <div class="app-card-meta">
+              <h3>Status Saver</h3>
+              <div class="byline" style="color:#50c882">5.0 ★ · EliteTechDevelopers</div>
+            </div>
+          </div>
+          <p>Save your favourite WhatsApp statuses — photos and videos — with a single tap. Fast, clean, and privacy-respecting. Our highest-rated app on Google Play.</p>
+          <div><span class="tag green">WhatsApp</span><span class="tag green">Utility</span><span class="tag blue">Free</span></div>
+        </div>
+        <div class="app-card">
+          <div class="app-card-top">
+            <div class="app-icon-lg" style="background:rgba(160,100,255,0.09)">✝️</div>
+            <div class="app-card-meta">
+              <h3>Revelation and End Time</h3>
+              <div class="byline">EliteTechDevelopers</div>
+            </div>
+          </div>
+          <p>Dive deep into Biblical prophecy, end-times scriptures, and spiritual insights. A beautifully crafted app for believers seeking understanding of Revelation.</p>
+          <div><span class="tag purple">Faith</span><span class="tag purple">Scripture</span><span class="tag blue">Free</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem">
+      <div>
+        <div class="section-label">Why EliteTechDevelopers</div>
+        <div class="section-title">Purposeful Apps.<br>Real Impact.</div>
+      </div>
+      <p class="section-sub" style="margin-top:2.5rem">A dedicated Android studio building tools that help users find work, save memories, and stay connected to what matters most.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">📱</div><h3>Native Android</h3><p>Performance-first Android apps built for all devices — smooth, reliable, and fast.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎯</div><h3>Focused on Real Needs</h3><p>Every app solves a genuine problem: income, media saving, or spiritual growth.</p></div>
+      <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Privacy & Compliance</h3><p>All apps follow Google Play policies and use compliant AdMob ad integrations.</p></div>
+      <div class="feature-card"><div class="feature-icon">⚡</div><h3>Regular Updates</h3><p>Constantly improved based on user feedback and Play Store best practices.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="logo">Elite<span style="color:var(--gold)">Tech</span>Developers</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-copy">© 2025 EliteTechDevelopers. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
